@@ -1,0 +1,29 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "825c696806cdf0fdbd07fe003a35f0f3"
+name = "recoverx_dev"
+handle = "recoverx-dev"
+application_url = "https://vegeta-be.getnitro.co.in/v1/services/shopify/install/recover-vegeta.getnitro.co.in"
+embedded = true
+
+[build]
+include_config_on_deploy = true
+
+[webhooks]
+api_version = "2025-04"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "https://vegeta-cc.getnitro.co.in/jsv1/shopify/webhook"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "https://vegeta-cc.getnitro.co.in/jsv1/shopify/webhook"
+
+[auth]
+redirect_urls = [
+  "https://vegeta-be.getnitro.co.in/v1/services/shopify/post-install/recover-vegeta.getnitro.co.in"
+]
+
+[pos]
+embedded = false
